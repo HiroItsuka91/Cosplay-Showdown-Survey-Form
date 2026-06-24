@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosplay Showdown Application</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #121214;
+      color: #e1e1e6;
+      padding: 40px 20px;
+      margin: 0;
+    }
+
+    form {
+      background: #1a1a1e;
+      padding: 30px;
+      max-width: 550px;
+      margin: auto;
+      border-radius: 12px;
+      border: 2px solid #ff4a5a; 
+      box-shadow: 0 8px 24px rgba(255, 74, 90, 0.15);
+    }
+
+    h2 {
+      text-align: center;
+      color: #ff4a5a;
+      margin-top: 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    p.subtitle {
+      text-align: center;
+      color: #a0a0b0;
+      font-size: 14px;
+      margin-top: -10px;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 600;
+      color: #38b6ff; 
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border-radius: 6px;
+      border: 1px solid #3a3a40;
+      background: #26262b;
+      color: #fff;
+      box-sizing: border-box;
+      font-size: 15px;
+      transition: border-color 0.3s;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #38b6ff;
+    }
+
+    fieldset {
+      margin-top: 25px;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #3a3a40;
+      background: #202024;
+    }
+
+    legend {
+      font-weight: bold;
+      color: #ff4a5a;
+      padding: 0 10px;
+      font-size: 14px;
+    }
+
+    .radio-group {
+      margin-top: 8px;
+    }
+
+    .radio-label {
+      display: block;
+      margin-top: 8px;
+      font-weight: normal;
+      color: #e1e1e6;
+      cursor: pointer;
+    }
+
+    .radio-label input {
+      margin-right: 10px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 30px;
+      padding: 14px;
+      background: #ff4a5a;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background: #e03e4d;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+<form id="googleForm">
+  <h2>Cosplay Showdown</h2>
+  <p class="subtitle">Register your spot for the ultimate craftsmanship competition!</p>
+
+  <label for="name">Legal / Native Name</label>
+  <input type="text" name="name" id="name" placeholder="name" required>
+
+  <label for="cosplayName">Character Name</label>
+  <input type="text" name="cosplayName" id="cosplayName" placeholder="e.g., Naruto, Saber, Gohan" required>
+
+  <label for="series">Series / Source Material</label>
+  <input type="text" name="series" id="series" placeholder="e.g., Naruto Shippuden, Fate/Stay Night" required>
+
+  <label for="gender">Gender Reference (For dressing rooms)</label>
+  <select name="gender" id="gender">
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+  </select>
+
+  <fieldset>
+    <legend>Age Group</legend>
+    <div class="radio-group">
+      <label class="radio-label"><input type="radio" name="ageGroup" value="Under 18" checked> Under 18</label>
+      <label class="radio-label"><input type="radio" name="ageGroup" value="18-30"> 18–30</label>
+      <label class="radio-label"><input type="radio" name="ageGroup" value="31-50"> 31–50</label>
+      <label class="radio-label"><input type="radio" name="ageGroup" value="51+"> 51+</label>
+    </div>
+  </fieldset>
+
+  <label for="comments">Performance Description / Audio Cues</label>
+  <textarea name="comments" id="comments" rows="4" placeholder="Briefly describe your stage walk or any specific audio/lighting cues you need..."></textarea>
+
+  <button type="submit">Submit Application</button>
+</form>
+
+<script>
+  // Google Apps Script integration remains completely functional
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbxMWQFta0z_Jnq-YaVm_GBH732StUNs0rbbtvAzVOqbw8nvUarMBnig9DpH1mVWxg5Ygg/exec';
+  const form = document.getElementById('googleForm');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault(); 
+    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+      .then(response => {
+        alert("Application submitted successfully! See you at the con!");
+        form.reset();
+      })
+      .catch(error => alert('Error!', error.message));
+  });
+</script>
+
+</body>
+</html>
